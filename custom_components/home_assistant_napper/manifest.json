@@ -1,0 +1,12 @@
+{
+  "domain": "home_assistant_napper",
+  "name": "Home Assistant Napper",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://www.home-assistant.io/integrations/marketplace/#custom-repositories",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

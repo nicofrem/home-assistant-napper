@@ -1,0 +1,26 @@
+title: Sueño
+views:
+  - title: Sueño
+    path: sueno
+    icon: mdi:sleep
+    cards:
+      - type: markdown
+        content: >-
+          {% set asleep = states('sensor.bebe_tiempo_dormida') %}
+          {% set awake = states('sensor.bebe_tiempo_despierta') %}
+          {% set duration = (asleep if is_number(asleep) else awake) | int(-1) %}
+          {% if duration >= 0 %}
+            {% set label = 'Dormida' if is_number(asleep) else 'Despierta' %}
+            ## {{ label }} hace {% if duration >= 60 %}{{ duration // 60 }} h {% endif %}{{ duration % 60 }} min
+          {% else %}
+            ## Tiempo sin datos
+          {% endif %}
+      - type: entities
+        title: Próxima siesta
+        show_header_toggle: false
+        entities:
+          - entity: sensor.bebe_proxima_siesta
+            name: Hora prevista
+            time_format: time
+          - entity: sensor.bebe_duracion_prevista_de_la_siesta
+            name: Duración prevista

@@ -1,0 +1,113 @@
+{
+  "title": "Home Assistant Napper",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Napper",
+        "description": "Enter the email address used by your Napper account. Napper will send you a one-time code.",
+        "data": {
+          "email": "Email"
+        }
+      },
+      "otp": {
+        "title": "Enter your Napper code",
+        "description": "Enter the one-time code sent to your email address.",
+        "data": {
+          "otp": "One-time code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Napper",
+        "description": "Submit to receive a new one-time code from Napper."
+      },
+      "reauth_otp": {
+        "title": "Enter your Napper code",
+        "description": "Enter the new one-time code sent to your email address.",
+        "data": {
+          "otp": "One-time code"
+        }
+      },
+      "baby": {
+        "title": "Choose a profile",
+        "description": "Home Assistant will read sleep data for this profile.",
+        "data": {
+          "baby_id": "Profile"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to Napper",
+      "invalid_email": "Napper rejected this email address",
+      "invalid_otp": "The one-time code is invalid or expired",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This Napper account is already configured",
+      "invalid_flow": "The setup flow expired. Please start again.",
+      "reauth_successful": "Reauthentication was successful",
+      "no_babies": "This Napper account has no baby profiles.",
+      "baby_lookup_failed": "Unable to read profiles from Napper. Try setup again.",
+      "wrong_account": "Use the same account that was used during setup."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Napper settings",
+        "description": "Choose how often Napper is checked. The default is 60 seconds; the allowed range is 30 to 3600 seconds.",
+        "data": {
+          "poll_interval_seconds": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Enter a value from 30 to 3600 seconds"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sleeping": {
+        "name": "Sleeping"
+      },
+      "napping": {
+        "name": "Napping"
+      },
+      "nap_paused": {
+        "name": "Nap paused"
+      },
+      "night_waking": {
+        "name": "Night waking"
+      }
+    },
+    "sensor": {
+      "sleep_state": {
+        "name": "Sleep state",
+        "state": {
+          "awake": "Awake",
+          "napping": "Napping",
+          "nap_paused": "Nap paused",
+          "night_sleeping": "Night sleeping",
+          "night_waking": "Night waking"
+        }
+      },
+      "sleep_started_at": {
+        "name": "Sleep started at"
+      },
+      "awake_started_at": {
+        "name": "Awake since"
+      },
+      "asleep_for": {
+        "name": "Asleep for"
+      },
+      "awake_for": {
+        "name": "Awake for"
+      },
+      "next_nap": {
+        "name": "Next nap"
+      },
+      "next_nap_expected_duration": {
+        "name": "Expected nap duration"
+      }
+    }
+  }
+}

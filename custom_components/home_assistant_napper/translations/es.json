@@ -1,0 +1,113 @@
+{
+  "title": "Home Assistant Napper",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar con Napper",
+        "description": "Escribe el correo de tu cuenta de Napper. Napper te enviará un código de un solo uso.",
+        "data": {
+          "email": "Correo electrónico"
+        }
+      },
+      "otp": {
+        "title": "Código de Napper",
+        "description": "Escribe el código que recibiste por correo.",
+        "data": {
+          "otp": "Código de un solo uso"
+        }
+      },
+      "baby": {
+        "title": "Seleccionar perfil",
+        "description": "Home Assistant consultará los datos de sueño de este perfil.",
+        "data": {
+          "baby_id": "Perfil"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Volver a conectar con Napper",
+        "description": "Continúa para recibir un código nuevo de Napper."
+      },
+      "reauth_otp": {
+        "title": "Código de Napper",
+        "description": "Escribe el código nuevo que recibiste por correo.",
+        "data": {
+          "otp": "Código de un solo uso"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con Napper",
+      "invalid_email": "Napper rechazó este correo",
+      "invalid_otp": "El código es incorrecto o expiró",
+      "unknown": "Ocurrió un error inesperado"
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de Napper ya está configurada.",
+      "invalid_flow": "La configuración expiró. Vuelve a iniciarla.",
+      "reauth_successful": "Se volvió a conectar con Napper.",
+      "no_babies": "Esta cuenta de Napper no tiene perfiles de bebé.",
+      "baby_lookup_failed": "No se pudieron consultar los perfiles. Vuelve a iniciar la configuración.",
+      "wrong_account": "Usa la misma cuenta que usaste al configurar Napper."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Frecuencia de consulta",
+        "description": "Elige cada cuántos segundos consultar Napper. El valor predeterminado es 60.",
+        "data": {
+          "poll_interval_seconds": "Intervalo de consulta en segundos"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Escribe un número entre 30 y 3600."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sleeping": {
+        "name": "Dormida"
+      },
+      "napping": {
+        "name": "En siesta"
+      },
+      "nap_paused": {
+        "name": "Siesta en pausa"
+      },
+      "night_waking": {
+        "name": "Despertar nocturno"
+      }
+    },
+    "sensor": {
+      "sleep_state": {
+        "name": "Estado de sueño",
+        "state": {
+          "awake": "Despierta",
+          "napping": "En siesta",
+          "nap_paused": "Siesta en pausa",
+          "night_sleeping": "Dormida de noche",
+          "night_waking": "Despertar nocturno"
+        }
+      },
+      "sleep_started_at": {
+        "name": "Inicio del sueño"
+      },
+      "awake_started_at": {
+        "name": "Despierta desde"
+      },
+      "asleep_for": {
+        "name": "Tiempo dormida"
+      },
+      "awake_for": {
+        "name": "Tiempo despierta"
+      },
+      "next_nap": {
+        "name": "Próxima siesta"
+      },
+      "next_nap_expected_duration": {
+        "name": "Duración prevista de la siesta"
+      }
+    }
+  }
+}
